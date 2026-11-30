@@ -32,7 +32,11 @@ function startApp() {
 
     // checkpoint 5
     renderList();
-    document.getElementById("searchBox").addEventListener("keyup", searchDeck)
+    document.getElementById("searchBox").addEventListener("keyup", searchDeck);
+
+    // checkpoint 6
+    document.getElementById("questionInput").addEventListener("focus", showHint);
+    document.getElementById("objectiveSelect").addEventListener("change", showDomain);
 }
 
 function getDomain(objective) {
@@ -205,3 +209,30 @@ function searchDeck() {
     document.getElementById("searchMsg").textContent = document.getElementsByClassName("match").length + " matches found for " + '"' + search + '"';
 }
 
+// checkpoint 6
+function showHint() {
+   let hint = document.getElementById("hintMsg");
+   if (hint) {
+    hint.textContent = "Tip: copy the code exactly, quotes and all.";
+   }
+}
+
+function hideHint() {
+    let hint = document.getElementById("hintMsg");
+    if (hint) {
+        hint.textContent = "";
+    }
+}
+
+function showDomain() {
+let show = getElementById("objectiveSelect").value
+if (show = "") {
+
+} else {
+
+}
+}
+
+function addCard() {
+
+}
