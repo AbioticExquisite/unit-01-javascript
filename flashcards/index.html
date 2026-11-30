@@ -6,12 +6,78 @@
   <title>Exam Watch Flashcards</title>
   <link rel="stylesheet" href="style.css">
   <style>
+    body {
     .highlight {
       background-color: #ff9f1c;
     }
-    .match {
-      background-color: red;
-    }
+  font-family: Arial, sans-serif;
+  background: #f5f2fa;
+  color: #222222;
+  margin: 0;
+}
+header {
+  background: #5E2B97;
+  color: white;
+  padding: 16px 24px;
+}
+header h1 { margin: 0 0 6px 0; }
+header p { margin: 4px 0; }
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+section {
+  background: white;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+h2 { margin-top: 0; color: #5E2B97; }
+.card {
+  border: 2px solid #7E57C2;
+  border-radius: 10px;
+  min-height: 160px;
+  padding: 16px;
+  background: white;
+}
+.card.highlight { background: #ede7f6; }
+.label { color: #009688; font-weight: bold; margin-top: 0; }
+.question { font-family: "Courier New", monospace; font-size: 1.3em; }
+.answer {
+  font-size: 1.1em;
+  color: #5E2B97;
+  font-weight: bold;
+  border-top: 1px dashed #7E57C2;
+  padding-top: 8px;
+}
+.buttons { margin: 10px 0; }
+button {
+  background: #7E57C2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  margin: 0 6px 6px 0;
+  font-size: 1em;
+  cursor: pointer;
+}
+button.good { background: #2e7d32; }
+button.bad { background: #c62828; }
+label { display: block; font-weight: bold; margin-top: 10px; }
+input, select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  font-size: 1em;
+  margin-top: 4px;
+}
+.small { color: #7F7F7F; font-size: 0.9em; }
+.error { color: #c62828; font-weight: bold; }
+#cardList li { font-family: "Courier New", monospace; margin: 4px 0; }
+#cardList li.match { background: #669bbc; }
+#hintMsg { min-height: 1.2em; }
   </style>
 </head>
 <!-- Obj 4.2 / 4.5: onload is an HTML attribute event. It runs startApp() after the page loads. -->

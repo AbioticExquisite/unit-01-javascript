@@ -127,21 +127,21 @@ function getRandom(min, max) {
 
 function shuffleCard() {
     current = getRandom(0, deck.length - 1);
-   showCard(current);
+    showCard(current);
 }
 function updateScore() {
     if (document.getElementById("scoreMsg").textContent === "") {
         document.getElementById("scoreMsg").textContent = "No cards scored yet."
     } else {
-    document.getElementById("scoreMsg").textContent = gotIt + " of " + (gotIt + missed) + " correct (" + Math.round((gotIt / (gotIt + missed)) * 100) + " %) "
-}
-if (Math.round((gotIt / (gotIt + missed)) * 100).toFixed(1) >= 90) {
-    document.getElementById("scoreMsg").textContent += "Exam ready!"
-} else if (Math.round((gotIt / (gotIt + missed)) * 100).toFixed(1) >= 80) {
-    document.getElementById("scoreMsg").textContent += "Almost there. Keep flipping."
-} else if (Math.round((gotIt / (gotIt + missed)) * 100).toFixed(1) >= 70) {
-    document.getElementById("scoreMsg").textContent += "Flip your missed cards again."
-}
+        document.getElementById("scoreMsg").textContent = gotIt + " of " + (gotIt + missed) + " correct (" + Math.round((gotIt / (gotIt + missed)) * 100) + " %) "
+    }
+    if (Math.round((gotIt / (gotIt + missed)) * 100).toFixed(1) >= 90) {
+        document.getElementById("scoreMsg").textContent += "Exam ready!"
+    } else if (Math.round((gotIt / (gotIt + missed)) * 100).toFixed(1) >= 80) {
+        document.getElementById("scoreMsg").textContent += "Almost there. Keep flipping."
+    } else if (Math.round((gotIt / (gotIt + missed)) * 100).toFixed(1) >= 70) {
+        document.getElementById("scoreMsg").textContent += "Flip your missed cards again."
+    }
 }
 
 function markGot() {
@@ -169,7 +169,7 @@ function resetScore() {
 function showCountdown() {
     let date = new Date()
     document.getElementById("countdown").textContent = Math.ceil((EXAM_DATE - date) / (1000 * 60 * 60 * 24)) + " day until exam day." +
-    EXAM_DATE.toLocaleDateString("en-US")
+        EXAM_DATE.toLocaleDateString("en-US")
     if (date >= EXAM_DATE) {
         document.getElementById("countdown").textContent = "Exam day is here " + EXAM_DATE.toLocaleString("en-US") + ", You've got this! "
     }
@@ -177,23 +177,31 @@ function showCountdown() {
 
 // checkpoint 5
 function renderList() {
-document.getElementById("cardList").innerHTML = "";
-for (let i = 0; i < deck.length; i++) {
-    let li = document.createElement("li");
-    li.textContent = deck[i].question + " [" + deck[i].answer + "]";
-    document.getElementById("cardList").appendChild(li);
-}
-document.getElementById("cardCount").textContent = deck.length;
+    document.getElementById("cardList").innerHTML = "";
+    for (let i = 0; i < deck.length; i++) {
+        let li = document.createElement("li");
+        li.textContent = deck[i].question + " [" + deck[i].answer + "]";
+        document.getElementById("cardList").appendChild(li);
+    }
+    document.getElementById("cardCount").textContent = deck.length;
 }
 
 function searchDeck() {
-let list = document.getElementById("searchBox").ariaValueMax.toLowerCase();
-let lists = document.getElementsByTagName("li");
-
-for (let i = 0; i < list.length; i++){
-    if (list.trim() === "") {
-        lists[i].classList = "";
-        document.getElementById("searchMsg").textContent = ""
+    let search = document.getElementById("searchBox").value.toLowerCase();
+    let lists = document.getElementsByTagName("li");
+// couldn't write it simpler
+    for (let i = 0; i < lists.length; i++) {
+        if (search.trim() === "") {
+            lists[i].classList = "";
+            document.getElementById("searchMsg").textContent = "";
+        }
+        else if (lists[i].textContent.toLowerCase().includes(search.trim())) {
+            lists[i].classList = "match";
+        } else {
+            lists[i].classList = "";
+            document.getElementById("searchMsg").textContent = "";
+        }
     }
+    document.getElementById("searchMsg").textContent = document.getElementsByClassName("match").length + " matches found for " + '"' + search + '"';
 }
-}
+
