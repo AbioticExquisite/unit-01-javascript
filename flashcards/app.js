@@ -225,14 +225,20 @@ function hideHint() {
 }
 
 function showDomain() {
-let show = getElementById("objectiveSelect").value
-if (show = "") {
-
+let show = getElementById("objectiveSelect").value;
+let domainMsg = getElementById("domainMsg");
+if (show === "") {
+domainMsg.textContent = "";
 } else {
-
+domainMsg.textContent = "Domain: " + getDomain(objectiveValue)
 }
 }
 
 function addCard() {
+document.forms("addForm").elements("question");
+let form = document.getElementById(form)
+}
 
+try {
+    if (form.question = "")
 }
