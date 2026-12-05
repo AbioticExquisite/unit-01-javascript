@@ -211,34 +211,50 @@ function searchDeck() {
 
 // checkpoint 6
 function showHint() {
-   let hint = document.getElementById("hintMsg");
-   if (hint) {
-    hint.textContent = "Tip: copy the code exactly, quotes and all.";
-   }
+    document.getElementById("hintMsg").textContent = "Tip: copy the code exactly, quotes and all.";
 }
-
 function hideHint() {
-    let hint = document.getElementById("hintMsg");
-    if (hint) {
-        hint.textContent = "";
-    }
+    document.getElementById("hintMsg").textContent = "";
 }
 
 function showDomain() {
-let show = getElementById("objectiveSelect").value;
-let domainMsg = getElementById("domainMsg");
-if (show === "") {
-domainMsg.textContent = "";
-} else {
-domainMsg.textContent = "Domain: " + getDomain(objectiveValue)
-}
+    const objective = document.getElementById("objectiveSelect").value;
+    if (objective === "") {
+        document.getElementById("domainMsg").textContent = "";
+    } else {
+        document.getElementById("domainMsg").textContent = "Domain: " + getDomain(objective);
+    }
 }
 
 function addCard() {
-document.forms("addForm").elements("question");
-let form = document.getElementById(form)
-}
-
-try {
-    if (form.question = "")
+    const question = document.forms["addForm"].elements["question"].value.trim();
+    const answer = document.getElementById("answerInput").value.trim();
+    const objective = document.getElementById("objectiveSelect").value;
+    try {
+        if (question === "") {
+            throw new Error("Type a question first.");
+        }
+        if (answer === "") {
+            throw new Error("Type an answer first.");
+        }
+        if (objective === "") {
+            throw new Error("Pick an exam objective.");
+        }
+        for (let i = 0; i < deck.length; i++) {
+            if (deck[i].question.toLowerCase() === question.toLowerCase()) {
+                throw new Error("That card is already in your deck.");
+                break;
+            }
+        }
+        deck.push(new Card(question, answer, objective));
+        document.getElementById("formError").textContent = "";
+        document.forms["addForm"].elements["question"].value = "";
+        document.getElementById("answerInput").value = "";
+        renderList();
+    } catch (err) {
+        document.getElementById("formError").textContent = err.message;
+    } finally {
+        document.getElementById("cardCount").textContent = deck.length;
+    }
+    return false;
 }
